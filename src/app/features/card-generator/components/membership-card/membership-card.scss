@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  /* `cqw` units used by the values resolve against this element's width. */
+  container-type: inline-size;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  user-select: none;
+
+  &__bg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__field {
+    position: absolute;
+    /* `top` marks the vertical center of the value line. */
+    transform: translateY(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  &__value {
+    display: inline-block;
+    max-width: 100%;
+    /* Anchor shrink-to-fit scaling to the left so values stay under their labels. */
+    transform-origin: left center;
+    white-space: nowrap;
+    /* Clean bold print look — no gradient, glow or fancy shadow. */
+    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+}

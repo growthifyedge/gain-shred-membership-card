@@ -1,0 +1,91 @@
+<div class="admin">
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__logo">GS</span>
+      <div class="topbar__titles">
+        <span class="topbar__title">Gain Shred</span>
+        <span class="topbar__subtitle">Membership Card Admin</span>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      @if (hasMembers()) {
+        <span class="topbar__stat">{{ members().length }} members loaded</span>
+      }
+      <app-excel-upload [disabled]="loading()" [fileName]="fileName()" (fileSelected)="onFileSelected($event)" />
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="admin__error" role="alert">{{ error() }}</p>
+  }
+
+  @if (hasMembers()) {
+    <section class="grid">
+      <div class="grid__list panel">
+        <app-member-list
+          [members]="members()"
+          [selectedId]="selectedId()"
+          (memberSelected)="onMemberSelected($event)"
+        />
+      </div>
+
+      <aside class="grid__preview">
+        <div class="preview panel">
+          <div class="preview__head">
+            <span class="preview__label">Card preview</span>
+            <div class="preview__actions">
+              <button
+                type="button"
+                class="btn btn--ghost"
+                [disabled]="!hasMembers() || busy()"
+                (click)="downloadAllCards()"
+              >
+                @if (downloadingAll()) {
+                  Generating… {{ bulkDone() }}/{{ bulkTotal() }}
+                } @else {
+                  Download All Cards
+                }
+              </button>
+              <button
+                type="button"
+                class="btn btn--primary"
+                [disabled]="!selected() || busy()"
+                (click)="downloadCard()"
+              >
+                @if (downloading()) {
+                  Generating…
+                } @else {
+                  Download PNG
+                }
+              </button>
+            </div>
+          </div>
+
+          @if (downloadingAll()) {
+            <p class="preview__status" role="status">Generating cards… Please wait ({{ bulkDone() }}/{{ bulkTotal() }})</p>
+          }
+
+          <app-membership-card [member]="selected()" />
+
+          @if (selected(); as member) {
+            <dl class="preview__meta">
+              <div><dt>Reg No</dt><dd>{{ member.regNo || '—' }}</dd></div>
+              <div><dt>Name</dt><dd>{{ member.fullName || '—' }}</dd></div>
+              <div><dt>Package</dt><dd>{{ member.package || '—' }}</dd></div>
+              <div><dt>Joined</dt><dd>{{ member.doj || '—' }}</dd></div>
+            </dl>
+          }
+        </div>
+      </aside>
+    </section>
+  } @else if (!error()) {
+    <section class="placeholder panel">
+      <p class="placeholder__title">No data loaded</p>
+      <p class="placeholder__hint">
+        Upload a member spreadsheet (<code>.xlsx</code> with Reg No, Full Name, Package, DOJ) to list members and
+        generate cards.
+      </p>
+    </section>
+  }
+</div>

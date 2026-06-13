@@ -1,0 +1,64 @@
+:host {
+  display: inline-flex;
+}
+
+.upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  max-width: 320px;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+
+  &:hover {
+    background: var(--accent-strong);
+  }
+
+  &--active {
+    background: var(--accent-strong);
+    border-color: #fff;
+  }
+
+  &--disabled {
+    cursor: progress;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  &__input {
+    display: none;
+  }
+
+  &__icon {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  &__label {
+    flex: none;
+  }
+
+  &__file {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-left: 0.55rem;
+    margin-left: 0.1rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: 500;
+    opacity: 0.92;
+  }
+}

@@ -1,0 +1,67 @@
+<div class="list">
+  <div class="list__toolbar">
+    <div class="list__search">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="m21 21-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <input
+        type="search"
+        placeholder="Search by reg no, name, package or date"
+        aria-label="Search members"
+        [value]="query()"
+        (input)="onSearch($event)"
+      />
+    </div>
+    <span class="list__count">{{ filtered().length }} of {{ members().length }}</span>
+  </div>
+
+  <div class="list__scroll" role="region" aria-label="Members">
+    <table class="list__table">
+      <thead>
+        <tr>
+          <th>Reg No</th>
+          <th>Name</th>
+          <th>Package</th>
+          <th>Date of Joining</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (member of filtered(); track trackById($index, member)) {
+          <tr
+            class="list__row"
+            [class.list__row--selected]="member.id === selectedId()"
+            tabindex="0"
+            (click)="memberSelected.emit(member)"
+            (keydown.enter)="memberSelected.emit(member)"
+            (keydown.space)="memberSelected.emit(member); $event.preventDefault()"
+          >
+            <td class="list__regno">{{ member.regNo || '—' }}</td>
+            <td class="list__name">{{ member.fullName || '—' }}</td>
+            <td>
+              @if (member.package) {
+                <span class="list__badge">{{ member.package }}</span>
+              } @else {
+                —
+              }
+            </td>
+            <td class="list__doj">{{ member.doj || '—' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="list__empty" colspan="4">
+              <span class="list__empty-title">No members found</span>
+              <span class="list__empty-hint">No results for “{{ query() }}” — try a different search.</span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

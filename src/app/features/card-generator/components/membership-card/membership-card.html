@@ -1,0 +1,71 @@
+<div class="card" [style.aspect-ratio]="config.aspectRatio">
+  <img class="card__bg" [src]="config.background" alt="Gain Shred membership card template" decoding="async" />
+
+  <!-- REG. No -->
+  <div
+    class="card__field"
+    [style.top.%]="config.fields.regNo.y"
+    [style.left.%]="config.fields.regNo.x"
+    [style.width.%]="config.fields.regNo.width"
+  >
+    <span
+      class="card__value"
+      [style.color]="config.textColor"
+      [style.font-size.cqw]="config.fields.regNo.fontSize"
+      [style.font-weight]="config.fields.regNo.fontWeight"
+      [appFitText]="values().regNo"
+      >{{ values().regNo }}</span
+    >
+  </div>
+
+  <!-- NAME -->
+  <div
+    class="card__field"
+    [style.top.%]="config.fields.fullName.y"
+    [style.left.%]="config.fields.fullName.x"
+    [style.width.%]="config.fields.fullName.width"
+  >
+    <span
+      class="card__value"
+      [style.color]="config.textColor"
+      [style.font-size.cqw]="config.fields.fullName.fontSize"
+      [style.font-weight]="config.fields.fullName.fontWeight"
+      [appFitText]="values().name"
+      >{{ values().name }}</span
+    >
+  </div>
+
+  <!-- MEMBERSHIP PACKAGE -->
+  <div
+    class="card__field"
+    [style.top.%]="config.fields.package.y"
+    [style.left.%]="config.fields.package.x"
+    [style.width.%]="config.fields.package.width"
+  >
+    <span
+      class="card__value"
+      [style.color]="config.textColor"
+      [style.font-size.cqw]="config.fields.package.fontSize"
+      [style.font-weight]="config.fields.package.fontWeight"
+      [appFitText]="values().package"
+      >{{ values().package }}</span
+    >
+  </div>
+
+  <!-- DATE OF JOINING -->
+  <div
+    class="card__field"
+    [style.top.%]="config.fields.doj.y"
+    [style.left.%]="config.fields.doj.x"
+    [style.width.%]="config.fields.doj.width"
+  >
+    <span
+      class="card__value"
+      [style.color]="config.textColor"
+      [style.font-size.cqw]="config.fields.doj.fontSize"
+      [style.font-weight]="config.fields.doj.fontWeight"
+      [appFitText]="values().doj"
+      >{{ values().doj }}</span
+    >
+  </div>
+</div>
